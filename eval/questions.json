@@ -1,0 +1,125 @@
+{
+  "description": "Retrieval and answer eval for docs-assistant-rag. expected_source is the doc that holds the answer. Questions with expected_source null are out of scope: the assistant should find nothing and say it does not know.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How long can a member freeze their membership?",
+      "expected_source": "cancellation-and-freeze-policy.md"
+    },
+    {
+      "id": "q02",
+      "question": "How much does a frozen membership cost per month?",
+      "expected_source": "cancellation-and-freeze-policy.md"
+    },
+    {
+      "id": "q03",
+      "question": "What is the early exit fee for a Core 12 membership?",
+      "expected_source": "cancellation-and-freeze-policy.md"
+    },
+    {
+      "id": "q04",
+      "question": "What is the minimum age to join the gym?",
+      "expected_source": "membership-terms.md"
+    },
+    {
+      "id": "q05",
+      "question": "What happens if a member's direct debit payment fails?",
+      "expected_source": "membership-terms.md"
+    },
+    {
+      "id": "q06",
+      "question": "My member is moving to another city. Can they leave their 12 month contract without paying a fee?",
+      "expected_source": "cancellation-and-freeze-policy.md"
+    },
+    {
+      "id": "q07",
+      "question": "How much is the joining fee?",
+      "expected_source": "pricing-faq.md"
+    },
+    {
+      "id": "q08",
+      "question": "How much does a pack of 10 personal training sessions cost?",
+      "expected_source": "pricing-faq.md"
+    },
+    {
+      "id": "q09",
+      "question": "Someone dropped a plate right next to another member but nobody got hurt. Do I need to log that?",
+      "expected_source": "incident-reporting-procedure.md"
+    },
+    {
+      "id": "q10",
+      "question": "How far in advance can members book a class?",
+      "expected_source": "class-timetable.md"
+    },
+    {
+      "id": "q11",
+      "question": "What happens if a member misses three booked classes?",
+      "expected_source": "class-timetable.md"
+    },
+    {
+      "id": "q12",
+      "question": "What should a new staff member do on their first day?",
+      "expected_source": "staff-onboarding-guide.md"
+    },
+    {
+      "id": "q13",
+      "question": "Is the gym open on Christmas Day?",
+      "expected_source": "holiday-trading-hours.md"
+    },
+    {
+      "id": "q14",
+      "question": "How quickly must a serious injury be reported to the general manager?",
+      "expected_source": "incident-reporting-procedure.md"
+    },
+    {
+      "id": "q15",
+      "question": "How long are incident records kept?",
+      "expected_source": "incident-reporting-procedure.md"
+    },
+    {
+      "id": "q16",
+      "question": "How much does a replacement key fob cost?",
+      "expected_source": "door-access-and-key-fob-guide.md"
+    },
+    {
+      "id": "q17",
+      "question": "A member's fob is not opening the gate. What should I check?",
+      "expected_source": "door-access-and-key-fob-guide.md"
+    },
+    {
+      "id": "q18",
+      "question": "What time does Hillcrest open on 24 December?",
+      "expected_source": "holiday-trading-hours.md"
+    },
+    {
+      "id": "q19",
+      "question": "Can a member's friend use the free weights if they've never been inducted?",
+      "expected_source": "guest-pass-policy.md"
+    },
+    {
+      "id": "q20",
+      "question": "How many free guest passes do All Clubs members get each month?",
+      "expected_source": "guest-pass-policy.md"
+    },
+    {
+      "id": "q21",
+      "question": "How quickly will facilities respond to a high priority equipment fault?",
+      "expected_source": "equipment-maintenance-guide.md"
+    },
+    {
+      "id": "q22",
+      "question": "What should the opening coach check on the treadmills each morning?",
+      "expected_source": "equipment-maintenance-guide.md"
+    },
+    {
+      "id": "oos1",
+      "question": "What is the wifi password at Docklands?",
+      "expected_source": null
+    },
+    {
+      "id": "oos2",
+      "question": "Who won the football match last night?",
+      "expected_source": null
+    }
+  ]
+}

@@ -32,12 +32,23 @@ const SUGGESTIONS = [
 
 const CITATION = /\[([\w.-]+\.(?:md|json))(?:\s*>\s*([^\]]+))?\]/g;
 
+/** Turns **bold** spans into <strong>. The answers use no other markdown that needs rendering. */
+function renderBold(text: string, keyPrefix: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+      <strong key={`${keyPrefix}-${i}`}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Renders answer text with [file.md > Heading] citations shown as tags. */
 function renderAnswer(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(CITATION)) {
-    if (match.index > last) nodes.push(text.slice(last, match.index));
+    if (match.index > last) nodes.push(...renderBold(text.slice(last, match.index), `t${last}`));
     nodes.push(
       <span key={match.index} className={styles.cite} title={match[2] ? `${match[1]} > ${match[2]}` : match[1]}>
         {match[1]}
@@ -45,7 +56,7 @@ function renderAnswer(text: string): ReactNode[] {
     );
     last = match.index + match[0].length;
   }
-  if (last < text.length) nodes.push(text.slice(last));
+  if (last < text.length) nodes.push(...renderBold(text.slice(last), `t${last}`));
   return nodes;
 }
 

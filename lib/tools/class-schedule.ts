@@ -25,9 +25,10 @@ export type TimetableLoader = () => Promise<Timetable>;
 
 let cached: { file: string; data: Timetable } | undefined;
 
-export function fileTimetableLoader(file = process.env.TIMETABLE_PATH || "data/timetable.json"): TimetableLoader {
+/** Reads data/timetable.json. Pass a path in tests to load another file. */
+export function fileTimetableLoader(file?: string): TimetableLoader {
   return async () => {
-    const resolved = path.resolve(file);
+    const resolved = file ? path.resolve(file) : path.join(process.cwd(), "data", "timetable.json");
     if (cached?.file !== resolved) {
       cached = { file: resolved, data: JSON.parse(await readFile(resolved, "utf8")) as Timetable };
     }

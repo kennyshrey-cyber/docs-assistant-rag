@@ -40,7 +40,7 @@ export interface Logger {
 
 export function createLogger(base: Record<string, unknown> = {}): Logger {
   const write = (level: Level, event: string, fields: Record<string, unknown> = {}) => {
-    if (LEVEL_ORDER[level] < LEVEL_ORDER[minLevel()]) return;
+    if (process.env.LOG_LEVEL === "silent" || LEVEL_ORDER[level] < LEVEL_ORDER[minLevel()]) return;
     const line = JSON.stringify({
       time: new Date().toISOString(),
       level,

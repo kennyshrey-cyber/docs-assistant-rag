@@ -1,0 +1,23 @@
+# Local Postgres with pgvector. Migrations in supabase/migrations run
+# automatically the first time the volume is created.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: docs-assistant-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: docs_assistant
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d docs_assistant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:

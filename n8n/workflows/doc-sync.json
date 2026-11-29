@@ -32,7 +32,7 @@
             {
               "id": "db0024c0-2d24-4beb-bbf4-606108cc9d17",
               "name": "github_repo",
-              "value": "YOUR-GITHUB-USER/docs-assistant-rag",
+              "value": "kennyshrey-cyber/docs-assistant-rag",
               "type": "string"
             },
             {

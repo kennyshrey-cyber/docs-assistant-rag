@@ -1,0 +1,266 @@
+{
+  "name": "Docs Assistant: re-ingest changed docs",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "doc-sync",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "8a41a9a5-33b4-46cc-a2bc-0be1099aba57",
+      "name": "Doc changed",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "e9825cd8-5a82-4432-9b98-9b3910badcca"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "799ce6c2-57cf-4d5e-b359-0866621f4a52",
+              "name": "app_url",
+              "value": "https://your-docs-assistant.vercel.app",
+              "type": "string"
+            },
+            {
+              "id": "db0024c0-2d24-4beb-bbf4-606108cc9d17",
+              "name": "github_repo",
+              "value": "YOUR-GITHUB-USER/docs-assistant-rag",
+              "type": "string"
+            },
+            {
+              "id": "80f52988-9fb2-40bd-83ef-ede99fc73aa7",
+              "name": "docs_prefix",
+              "value": "data/docs/",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "3488f6e3-1b12-4c77-9ebb-dbab74532f99",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Accepts a GitHub push event or a simple { source_path, deleted? } payload\n// and returns one item per changed markdown file under the docs folder.\nconst body = $('Doc changed').first().json.body ?? {};\nconst { docs_prefix, github_repo } = $('Config').first().json;\n\nif (!body.commits) {\n  if (!body.source_path) throw new Error('Expected a GitHub push event or { source_path }');\n  const ref = body.ref ?? 'main';\n  return [{ json: {\n    source_path: body.source_path,\n    deleted: body.deleted === true,\n    raw_url: `https://raw.githubusercontent.com/${github_repo}/${ref}/${body.source_path}`,\n  } }];\n}\n\n// GitHub push: the last commit that touched a file decides whether it was removed.\nconst changes = new Map();\nfor (const commit of body.commits) {\n  for (const path of [...commit.added, ...commit.modified]) changes.set(path, false);\n  for (const path of commit.removed) changes.set(path, true);\n}\nconst sha = body.after;\nreturn [...changes]\n  .filter(([path]) => path.startsWith(docs_prefix) && path.endsWith('.md'))\n  .map(([path, deleted]) => ({ json: {\n    source_path: path,\n    deleted,\n    raw_url: `https://raw.githubusercontent.com/${github_repo}/${sha}/${path}`,\n  } }));\n"
+      },
+      "id": "4be7d248-3568-4fa4-915d-14ffb5b480b3",
+      "name": "Collect changed docs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "90416dda-3acf-49f1-a3e4-7a3dbbf5e742",
+              "leftValue": "={{ $json.deleted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4fd1e600-538d-40e5-905b-4a651761a42e",
+      "name": "Deleted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.app_url }}/api/ingest",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source_path: $json.source_path, deleted: true }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "b048f4b1-4df2-4e2f-9e3e-a8a12ff6092d",
+      "name": "Remove from index",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        180
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Docs Assistant ingest token"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.raw_url }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "content"
+            }
+          }
+        }
+      },
+      "id": "8f2d9463-305e-4e3b-815c-8f40cb1e2a57",
+      "name": "Fetch doc from GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        420
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.app_url }}/api/ingest",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source_path: $('Deleted?').item.json.source_path, content: $json.content }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "990523a2-91db-44d6-9ff1-19ab0486e29a",
+      "name": "Re-ingest doc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        420
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Docs Assistant ingest token"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Doc changed": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Collect changed docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect changed docs": {
+      "main": [
+        [
+          {
+            "node": "Deleted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deleted?": {
+      "main": [
+        [
+          {
+            "node": "Remove from index",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch doc from GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch doc from GitHub": {
+      "main": [
+        [
+          {
+            "node": "Re-ingest doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

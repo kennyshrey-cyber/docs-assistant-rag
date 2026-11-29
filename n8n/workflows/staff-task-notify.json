@@ -1,0 +1,147 @@
+{
+  "name": "Docs Assistant: email new staff tasks",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "staff-task",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "458ff95f-8e74-4b99-adbe-07ed45d3d131",
+      "name": "Staff task created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "4f8b5cdd-f370-4fe0-8282-f620be283adb",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Staff task webhook secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5684307b-8f41-46b1-9c66-8cdca2db5bfe",
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "staff_task.created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bc3ea322-942f-42a0-82da-b2d92ca931f3",
+      "name": "Is staff_task.created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds a plain text email from the staff_task.created payload.\nconst { task } = $json.body;\nconst label = { high: 'HIGH', medium: 'Medium', low: 'Low' }[task.priority] ?? task.priority;\nreturn [{ json: {\n  subject: `[${label}] New staff task: ${task.title}`,\n  text: [\n    `A new task was created by the staff assistant.`,\n    ``,\n    `Title: ${task.title}`,\n    `Priority: ${task.priority}`,\n    `Created: ${task.created_at}`,\n    `Task id: ${task.id}`,\n    ``,\n    `Details:`,\n    task.details || '(none)',\n  ].join('\\n'),\n} }];\n"
+      },
+      "id": "bbabca57-bccb-44c4-ae6d-1bd781493a20",
+      "name": "Format email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "assistant@northside-fitness.example",
+        "toEmail": "facilities@northside-fitness.example",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "efe02133-1b7e-4ced-9809-5bf8c5e88828",
+      "name": "Email facilities team",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        280
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "SMTP account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Staff task created": {
+      "main": [
+        [
+          {
+            "node": "Is staff_task.created?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is staff_task.created?": {
+      "main": [
+        [
+          {
+            "node": "Format email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format email": {
+      "main": [
+        [
+          {
+            "node": "Email facilities team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

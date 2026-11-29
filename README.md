@@ -1,6 +1,6 @@
 # docs-assistant-rag
 
-[![CI](https://github.com/YOUR-GITHUB-USER/docs-assistant-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-GITHUB-USER/docs-assistant-rag/actions/workflows/ci.yml)
+[![CI](https://github.com/kennyshrey-cyber/docs-assistant-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/kennyshrey-cyber/docs-assistant-rag/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 An internal knowledge assistant for Northside Fitness Group, a fictional chain of three gyms. Staff ask questions in a chat page ("How long can a member freeze?", "What's on at Riverside on Tuesday?") and get short answers that cite the exact document and section they came from. Under the hood it is retrieval augmented generation over markdown policy docs stored in Postgres with pgvector, plus a Claude agent that uses tools: it searches the docs, reads the structured class timetable, and can create a real staff task that is saved to the database and sent to an n8n webhook. If nothing relevant is found, it says it doesn't know instead of guessing.
@@ -43,7 +43,7 @@ flowchart LR
 You need Node 20+ and Docker. The default embedding model runs locally and is free, so the only paid key is `ANTHROPIC_API_KEY` for the chat.
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USER/docs-assistant-rag.git
+git clone https://github.com/kennyshrey-cyber/docs-assistant-rag.git
 cd docs-assistant-rag
 cp .env.example .env   # set DATABASE_URL=postgres://postgres:postgres@localhost:5432/docs_assistant and ANTHROPIC_API_KEY
 npm install

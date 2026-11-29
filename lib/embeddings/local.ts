@@ -11,6 +11,10 @@ let extractorPromise: Promise<Extractor> | undefined;
 
 async function loadExtractor(localModelPath?: string): Promise<Extractor> {
   const { pipeline, env } = await import("@huggingface/transformers");
+  // The default cache lives inside node_modules, which is read-only on Vercel
+  // and other serverless hosts. /tmp is the only writable path there.
+  const cacheDir = process.env.TRANSFORMERS_CACHE_DIR || (process.env.VERCEL ? "/tmp/transformers-cache" : undefined);
+  if (cacheDir) env.cacheDir = cacheDir;
   if (localModelPath) {
     // Offline mode: load model files from disk instead of the Hugging Face Hub.
     env.localModelPath = localModelPath;

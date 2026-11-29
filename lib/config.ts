@@ -50,7 +50,7 @@ export const config = {
     return intEnv("SEARCH_TOP_K", 5);
   },
   get searchMinScore() {
-    return floatEnv("SEARCH_MIN_SCORE", 0.35);
+    return floatEnv("SEARCH_MIN_SCORE", 0.4);
   },
   get anthropicApiKey() {
     return strEnv("ANTHROPIC_API_KEY");

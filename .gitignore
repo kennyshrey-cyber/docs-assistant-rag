@@ -12,3 +12,4 @@ next-env.d.ts
 models/
 npm-debug.log*
 .DS_Store
+eval/results/latest.json

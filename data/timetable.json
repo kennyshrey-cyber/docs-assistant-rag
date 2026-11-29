@@ -1,0 +1,105 @@
+{
+  "note": "Fictional sample data for Northside Fitness Group.",
+  "locations": {
+    "riverside": {
+      "name": "Riverside",
+      "classes": {
+        "monday": [
+          { "time": "06:30", "class": "Spin 45", "instructor": "Coach A. Rowe", "studio": "Spin Studio" },
+          { "time": "12:15", "class": "HIIT Circuit", "instructor": "Coach M. Ilves", "studio": "Main Studio" },
+          { "time": "18:00", "class": "Pump & Tone", "instructor": "Coach J. Okafor", "studio": "Main Studio" },
+          { "time": "19:00", "class": "Yoga Flow", "instructor": "Coach L. Brannagh", "studio": "Mind Body Room" }
+        ],
+        "tuesday": [
+          { "time": "07:00", "class": "Pilates Core", "instructor": "Coach L. Brannagh", "studio": "Mind Body Room" },
+          { "time": "10:00", "class": "Aqua Move", "instructor": "Coach P. Sandoval", "studio": "Pool" },
+          { "time": "18:30", "class": "Box Fit", "instructor": "Coach D. Achterberg", "studio": "Main Studio" }
+        ],
+        "wednesday": [
+          { "time": "06:30", "class": "Spin 45", "instructor": "Coach A. Rowe", "studio": "Spin Studio" },
+          { "time": "11:00", "class": "Silver Strength", "instructor": "Coach P. Sandoval", "studio": "Main Studio" },
+          { "time": "18:00", "class": "HIIT Circuit", "instructor": "Coach M. Ilves", "studio": "Main Studio" }
+        ],
+        "thursday": [
+          { "time": "07:00", "class": "Pump & Tone", "instructor": "Coach J. Okafor", "studio": "Main Studio" },
+          { "time": "10:00", "class": "Aqua Move", "instructor": "Coach P. Sandoval", "studio": "Pool" },
+          { "time": "19:00", "class": "Yoga Flow", "instructor": "Coach L. Brannagh", "studio": "Mind Body Room" }
+        ],
+        "friday": [
+          { "time": "06:30", "class": "HIIT Circuit", "instructor": "Coach M. Ilves", "studio": "Main Studio" },
+          { "time": "17:30", "class": "Spin 45", "instructor": "Coach A. Rowe", "studio": "Spin Studio" }
+        ],
+        "saturday": [
+          { "time": "08:00", "class": "Box Fit", "instructor": "Coach D. Achterberg", "studio": "Main Studio" },
+          { "time": "09:30", "class": "Yoga Flow", "instructor": "Coach L. Brannagh", "studio": "Mind Body Room" }
+        ],
+        "sunday": [
+          { "time": "09:00", "class": "Spin 45", "instructor": "Coach A. Rowe", "studio": "Spin Studio" }
+        ]
+      }
+    },
+    "hillcrest": {
+      "name": "Hillcrest",
+      "classes": {
+        "monday": [
+          { "time": "07:00", "class": "Pilates Core", "instructor": "Coach R. Fenwick", "studio": "Studio 1" },
+          { "time": "18:30", "class": "Spin 45", "instructor": "Coach T. Marsh", "studio": "Spin Studio" }
+        ],
+        "tuesday": [
+          { "time": "06:30", "class": "HIIT Circuit", "instructor": "Coach T. Marsh", "studio": "Studio 1" },
+          { "time": "11:00", "class": "Silver Strength", "instructor": "Coach R. Fenwick", "studio": "Studio 1" },
+          { "time": "19:00", "class": "Pump & Tone", "instructor": "Coach S. Varga", "studio": "Studio 1" }
+        ],
+        "wednesday": [
+          { "time": "07:00", "class": "Yoga Flow", "instructor": "Coach R. Fenwick", "studio": "Studio 2" },
+          { "time": "18:30", "class": "Box Fit", "instructor": "Coach S. Varga", "studio": "Studio 1" }
+        ],
+        "thursday": [
+          { "time": "06:30", "class": "Spin 45", "instructor": "Coach T. Marsh", "studio": "Spin Studio" },
+          { "time": "19:00", "class": "Pilates Core", "instructor": "Coach R. Fenwick", "studio": "Studio 2" }
+        ],
+        "friday": [
+          { "time": "12:15", "class": "HIIT Circuit", "instructor": "Coach T. Marsh", "studio": "Studio 1" }
+        ],
+        "saturday": [
+          { "time": "08:30", "class": "Spin 45", "instructor": "Coach T. Marsh", "studio": "Spin Studio" },
+          { "time": "10:00", "class": "Pump & Tone", "instructor": "Coach S. Varga", "studio": "Studio 1" }
+        ],
+        "sunday": []
+      }
+    },
+    "docklands": {
+      "name": "Docklands",
+      "classes": {
+        "monday": [
+          { "time": "06:00", "class": "HIIT Circuit", "instructor": "Coach K. Laine", "studio": "Studio A" },
+          { "time": "12:30", "class": "Spin 45", "instructor": "Coach N. Bergstrom", "studio": "Spin Studio" },
+          { "time": "18:15", "class": "Box Fit", "instructor": "Coach K. Laine", "studio": "Studio A" }
+        ],
+        "tuesday": [
+          { "time": "07:00", "class": "Yoga Flow", "instructor": "Coach E. Moreau", "studio": "Studio B" },
+          { "time": "18:00", "class": "Spin 45", "instructor": "Coach N. Bergstrom", "studio": "Spin Studio" }
+        ],
+        "wednesday": [
+          { "time": "06:00", "class": "Pump & Tone", "instructor": "Coach K. Laine", "studio": "Studio A" },
+          { "time": "12:30", "class": "Pilates Core", "instructor": "Coach E. Moreau", "studio": "Studio B" },
+          { "time": "19:00", "class": "HIIT Circuit", "instructor": "Coach K. Laine", "studio": "Studio A" }
+        ],
+        "thursday": [
+          { "time": "07:00", "class": "Spin 45", "instructor": "Coach N. Bergstrom", "studio": "Spin Studio" },
+          { "time": "18:15", "class": "Yoga Flow", "instructor": "Coach E. Moreau", "studio": "Studio B" }
+        ],
+        "friday": [
+          { "time": "06:00", "class": "Box Fit", "instructor": "Coach K. Laine", "studio": "Studio A" },
+          { "time": "17:30", "class": "Pump & Tone", "instructor": "Coach K. Laine", "studio": "Studio A" }
+        ],
+        "saturday": [
+          { "time": "09:00", "class": "HIIT Circuit", "instructor": "Coach K. Laine", "studio": "Studio A" }
+        ],
+        "sunday": [
+          { "time": "10:00", "class": "Yoga Flow", "instructor": "Coach E. Moreau", "studio": "Studio B" }
+        ]
+      }
+    }
+  }
+}

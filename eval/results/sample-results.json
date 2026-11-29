@@ -1,0 +1,325 @@
+{
+  "generatedAt": "2026-11-29T04:31:15.495Z",
+  "settings": {
+    "embedder": "local:Xenova/all-MiniLM-L6-v2",
+    "minScore": 0.4,
+    "chunkTokens": 500,
+    "overlapTokens": 75,
+    "model": null
+  },
+  "retrieval": {
+    "summary": {
+      "questions": 22,
+      "hitAt3": 0.955,
+      "hitAt5": 0.955,
+      "mrr": 0.955,
+      "outOfScope": 2,
+      "outOfScopeCorrect": 2
+    },
+    "results": [
+      {
+        "id": "q01",
+        "question": "How long can a member freeze their membership?",
+        "expected_source": "cancellation-and-freeze-policy.md",
+        "retrieved": [
+          "cancellation-and-freeze-policy.md",
+          "cancellation-and-freeze-policy.md",
+          "cancellation-and-freeze-policy.md",
+          "cancellation-and-freeze-policy.md",
+          "cancellation-and-freeze-policy.md"
+        ],
+        "topScore": 0.744,
+        "rank": 1
+      },
+      {
+        "id": "q02",
+        "question": "How much does a frozen membership cost per month?",
+        "expected_source": "cancellation-and-freeze-policy.md",
+        "retrieved": [
+          "cancellation-and-freeze-policy.md",
+          "pricing-faq.md",
+          "pricing-faq.md",
+          "cancellation-and-freeze-policy.md",
+          "membership-terms.md"
+        ],
+        "topScore": 0.7583,
+        "rank": 1
+      },
+      {
+        "id": "q03",
+        "question": "What is the early exit fee for a Core 12 membership?",
+        "expected_source": "cancellation-and-freeze-policy.md",
+        "retrieved": [
+          "cancellation-and-freeze-policy.md",
+          "cancellation-and-freeze-policy.md",
+          "pricing-faq.md",
+          "cancellation-and-freeze-policy.md",
+          "cancellation-and-freeze-policy.md"
+        ],
+        "topScore": 0.8251,
+        "rank": 1
+      },
+      {
+        "id": "q04",
+        "question": "What is the minimum age to join the gym?",
+        "expected_source": "membership-terms.md",
+        "retrieved": [
+          "membership-terms.md"
+        ],
+        "topScore": 0.6701,
+        "rank": 1
+      },
+      {
+        "id": "q05",
+        "question": "What happens if a member's direct debit payment fails?",
+        "expected_source": "membership-terms.md",
+        "retrieved": [
+          "membership-terms.md"
+        ],
+        "topScore": 0.6342,
+        "rank": 1
+      },
+      {
+        "id": "q06",
+        "question": "My member is moving to another city. Can they leave their 12 month contract without paying a fee?",
+        "expected_source": "cancellation-and-freeze-policy.md",
+        "retrieved": [
+          "cancellation-and-freeze-policy.md",
+          "pricing-faq.md",
+          "cancellation-and-freeze-policy.md",
+          "pricing-faq.md",
+          "membership-terms.md"
+        ],
+        "topScore": 0.4794,
+        "rank": 1
+      },
+      {
+        "id": "q07",
+        "question": "How much is the joining fee?",
+        "expected_source": "pricing-faq.md",
+        "retrieved": [
+          "pricing-faq.md",
+          "pricing-faq.md",
+          "pricing-faq.md",
+          "membership-terms.md",
+          "membership-terms.md"
+        ],
+        "topScore": 0.8384,
+        "rank": 1
+      },
+      {
+        "id": "q08",
+        "question": "How much does a pack of 10 personal training sessions cost?",
+        "expected_source": "pricing-faq.md",
+        "retrieved": [
+          "pricing-faq.md",
+          "pricing-faq.md",
+          "pricing-faq.md",
+          "pricing-faq.md"
+        ],
+        "topScore": 0.8485,
+        "rank": 1
+      },
+      {
+        "id": "q09",
+        "question": "Someone dropped a plate right next to another member but nobody got hurt. Do I need to log that?",
+        "expected_source": "incident-reporting-procedure.md",
+        "retrieved": [
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md",
+          "membership-terms.md",
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md"
+        ],
+        "topScore": 0.5207,
+        "rank": 1
+      },
+      {
+        "id": "q10",
+        "question": "How far in advance can members book a class?",
+        "expected_source": "class-timetable.md",
+        "retrieved": [
+          "class-timetable.md",
+          "class-timetable.md",
+          "class-timetable.md"
+        ],
+        "topScore": 0.6751,
+        "rank": 1
+      },
+      {
+        "id": "q11",
+        "question": "What happens if a member misses three booked classes?",
+        "expected_source": "class-timetable.md",
+        "retrieved": [
+          "class-timetable.md",
+          "class-timetable.md"
+        ],
+        "topScore": 0.7,
+        "rank": 1
+      },
+      {
+        "id": "q12",
+        "question": "What should a new staff member do on their first day?",
+        "expected_source": "staff-onboarding-guide.md",
+        "retrieved": [
+          "staff-onboarding-guide.md",
+          "staff-onboarding-guide.md",
+          "equipment-maintenance-guide.md",
+          "holiday-trading-hours.md"
+        ],
+        "topScore": 0.5118,
+        "rank": 1
+      },
+      {
+        "id": "q13",
+        "question": "Is the gym open on Christmas Day?",
+        "expected_source": "holiday-trading-hours.md",
+        "retrieved": [
+          "holiday-trading-hours.md",
+          "holiday-trading-hours.md",
+          "holiday-trading-hours.md"
+        ],
+        "topScore": 0.5048,
+        "rank": 1
+      },
+      {
+        "id": "q14",
+        "question": "How quickly must a serious injury be reported to the general manager?",
+        "expected_source": "incident-reporting-procedure.md",
+        "retrieved": [
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md",
+          "staff-onboarding-guide.md"
+        ],
+        "topScore": 0.67,
+        "rank": 1
+      },
+      {
+        "id": "q15",
+        "question": "How long are incident records kept?",
+        "expected_source": "incident-reporting-procedure.md",
+        "retrieved": [
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md",
+          "incident-reporting-procedure.md"
+        ],
+        "topScore": 0.8757,
+        "rank": 1
+      },
+      {
+        "id": "q16",
+        "question": "How much does a replacement key fob cost?",
+        "expected_source": "door-access-and-key-fob-guide.md",
+        "retrieved": [
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md"
+        ],
+        "topScore": 0.684,
+        "rank": 1
+      },
+      {
+        "id": "q17",
+        "question": "A member's fob is not opening the gate. What should I check?",
+        "expected_source": "door-access-and-key-fob-guide.md",
+        "retrieved": [
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md",
+          "door-access-and-key-fob-guide.md"
+        ],
+        "topScore": 0.7261,
+        "rank": 1
+      },
+      {
+        "id": "q18",
+        "question": "What time does Hillcrest open on 24 December?",
+        "expected_source": "holiday-trading-hours.md",
+        "retrieved": [
+          "holiday-trading-hours.md",
+          "holiday-trading-hours.md",
+          "holiday-trading-hours.md",
+          "holiday-trading-hours.md"
+        ],
+        "topScore": 0.5305,
+        "rank": 1
+      },
+      {
+        "id": "q19",
+        "question": "Can a member's friend use the free weights if they've never been inducted?",
+        "expected_source": "guest-pass-policy.md",
+        "retrieved": [
+          "membership-terms.md",
+          "staff-onboarding-guide.md",
+          "membership-terms.md"
+        ],
+        "topScore": 0.455,
+        "rank": null
+      },
+      {
+        "id": "q20",
+        "question": "How many free guest passes do All Clubs members get each month?",
+        "expected_source": "guest-pass-policy.md",
+        "retrieved": [
+          "guest-pass-policy.md",
+          "guest-pass-policy.md",
+          "staff-onboarding-guide.md",
+          "pricing-faq.md",
+          "membership-terms.md"
+        ],
+        "topScore": 0.8141,
+        "rank": 1
+      },
+      {
+        "id": "q21",
+        "question": "How quickly will facilities respond to a high priority equipment fault?",
+        "expected_source": "equipment-maintenance-guide.md",
+        "retrieved": [
+          "equipment-maintenance-guide.md",
+          "equipment-maintenance-guide.md",
+          "incident-reporting-procedure.md"
+        ],
+        "topScore": 0.5981,
+        "rank": 1
+      },
+      {
+        "id": "q22",
+        "question": "What should the opening coach check on the treadmills each morning?",
+        "expected_source": "equipment-maintenance-guide.md",
+        "retrieved": [
+          "equipment-maintenance-guide.md",
+          "staff-onboarding-guide.md",
+          "class-timetable.md",
+          "equipment-maintenance-guide.md"
+        ],
+        "topScore": 0.7185,
+        "rank": 1
+      },
+      {
+        "id": "oos1",
+        "question": "What is the wifi password at Docklands?",
+        "expected_source": null,
+        "retrieved": [],
+        "topScore": null,
+        "rank": null
+      },
+      {
+        "id": "oos2",
+        "question": "Who won the football match last night?",
+        "expected_source": null,
+        "retrieved": [],
+        "topScore": null,
+        "rank": null
+      }
+    ]
+  },
+  "answers": {
+    "skipped": "ANTHROPIC_API_KEY is not set"
+  }
+}

@@ -57,8 +57,12 @@ export function createAnthropicMessage(logger: Logger, client?: Anthropic): Crea
         },
       );
     } catch (error) {
-      if (isRetryableAnthropicError(error)) {
-        throw new DependencyError("anthropic", "Anthropic API unavailable after retries", { cause: error });
+      // Outages, rate limits and auth problems (bad or revoked key) all mean the
+      // AI service is unusable right now. A 400 means our request is wrong, so
+      // it is left as a normal error and logged as a bug.
+      const status = error instanceof Anthropic.APIError ? error.status : undefined;
+      if (isRetryableAnthropicError(error) || status === 401 || status === 403) {
+        throw new DependencyError("anthropic", `Anthropic API unavailable (status ${status ?? "network"})`, { cause: error });
       }
       throw error;
     }
